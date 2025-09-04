@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+transformers
+torch
+Pillow
+python-multipart  # Required for file uploading
+requests
+google-generativeai
+numpy

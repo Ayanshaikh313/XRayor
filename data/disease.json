@@ -1,0 +1,42 @@
+[
+    {
+        "id": "amd",
+        "name": "AMD",
+        "image": "amd.jpg",
+        "symptoms": ["Blurred central vision", "Difficulty reading"],
+        "treatment": ["Anti-VEGF injections", "Vitamins"],
+        "prevention": ["No smoking", "Healthy diet"]
+    },
+    {
+        "id": "normal",
+        "name": "Normal Eye",
+        "image": "normal.jpg",
+        "symptoms": ["Clear vision", "No discomfort"],
+        "treatment": ["Regular checkups"],
+        "prevention": ["Eye protection", "Healthy habits"]
+    },
+    {
+        "id": "cataract",
+        "name": "Cataract",
+        "image": "cataract.jpg",
+        "symptoms": ["Cloudy vision", "Night blindness"],
+        "treatment": ["Surgery"],
+        "prevention": ["UV protection", "No smoking"]
+    },
+    {
+        "id": "myopia",
+        "name": "Myopia",
+        "image": "myopia.jpg",
+        "symptoms": ["Blurry distance vision"],
+        "treatment": ["Glasses", "LASIK"],
+        "prevention": ["Outdoor time", "Screen breaks"]
+    },
+    {
+        "id": "hypertension",
+        "name": "Hypertensive Eye",
+        "image": "hypertension.jpg",
+        "symptoms": ["Vision changes", "Headaches"],
+        "treatment": ["BP control"],
+        "prevention": ["Regular BP checks"]
+    }
+]
