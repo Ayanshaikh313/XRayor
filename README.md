@@ -15,8 +15,8 @@ featuring real-time capture and image upload. Built with Next.js, React, and Fas
   - [Tech Stack](#tech-stack)
   - [Features](#features)
   - [Methodology](#methodology)
-    - [image analysis](#image-analysis)
-    - [Environmental Factors & integration](#environmental-factors-and-integration)
+   - [image analysis](#image-analysis)
+   - [Environmental Factors & Integration](#environmental-factors-and-integration)
     - [Model loading & prediction](#model-loading-and-prediction)
     - [Frontend Integration](#frontend-integration)
     - [User Interaction](#user-interaction)
@@ -25,9 +25,8 @@ featuring real-time capture and image upload. Built with Next.js, React, and Fas
 
 
 - [Running In Local System](#running-in-local-system)
-  - [Installation Steps](#steps)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
+ - [Installation Steps](#installation-steps)
+ - [Prerequisites](#prequesites)
 
 - [Note](#note)
 
@@ -80,19 +79,19 @@ Xrayor is an AI-driven diagnostic tool designed to:
 
   - **Result Generation:** The final prediction, along with its confidence score, is packaged and sent back to the user interface for immediate display.
 
-## Environmental Factors Integration
+## Environmental Factors And Integration
 -   **Data Input:** Accepts optional user data like location and lifestyle factors (e.g., screen time).
 -   **External API Integration:** Fetches real-time, location-based data (UV Index, AQI) from weather and air quality APIs.
 -   **Risk Profile Augmentation:** Enhances the diagnostic report with a contextual risk factor analysis.
 -   **Personalized Recommendations:** Leverages all data to generate highly personalized health advice using the Gemini API.
 
-## Model Loading & Prediction
+## Model Loading And Prediction
 
 -   **Efficient Loading:** The fine-tuned ViT model is loaded into memory once upon server startup to ensure low-latency predictions.
 -   **Prediction Endpoint:** A dedicated FastAPI endpoint receives the user's image for real-time analysis.
 -   **Live Inference:** The incoming image is preprocessed and passed to the loaded model, which returns an immediate classification and confidence score.
 
-## Frontend & User Experience
+## Frontend Integration
 -   **API Communication:** The Next.js frontend makes asynchronous API calls to the FastAPI backend, sending the image and receiving the final analysis report.
 -   **State Management:** Utilizes React hooks (`useState`, `useEffect`) to manage application states like loading indicators, image previews, and final results.
 -   **Dynamic Rendering:** The results, including the diagnosis, confidence score, and Gemini-powered advice, are dynamically rendered on the user's screen.
