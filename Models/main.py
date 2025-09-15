@@ -1,3 +1,6 @@
+import os
+os.environ['TF_ENABLE_ONEDNN_OPTS'] = '0'
+os.environ['TF_CPP_MIN_LOG_LEVEL'] = '1'
 from transformers import AutoImageProcessor, AutoModelForImageClassification
 from PIL import Image
 import requests
@@ -8,13 +11,22 @@ import google.generativeai as genai
 import io
 import base64
 import numpy as np
+from dotenv import load_dotenv
+import traceback  # ADDED: Only this import
 
 # Initialize Hugging Face model components
 processor = AutoImageProcessor.from_pretrained("NeuronZero/EyeDiseaseClassifier")
 model = AutoModelForImageClassification.from_pretrained("NeuronZero/EyeDiseaseClassifier")
 
+from pathlib import Path
+load_dotenv(Path(__file__).parent / '.env.local')
+
+if not os.getenv('GENAI_API'):
+    # Replace 'your_new_api_key_here' with your actual new key
+    os.environ['GENAI_API'] = 'AIzaSyCndQHEuhJgGKElklvWJA02UPAHa30aA-Q'
+
 # Initialize the Google Generative AI client
-genai.configure(api_key="AIzaSyApRlSU62ydQtXynq7G8OC3yXMID92Y-OE")
+genai.configure(api_key=os.getenv("GENAI_API"))
 
 # Create FastAPI app
 app = FastAPI()
@@ -61,6 +73,7 @@ def read_root():
         return {"prediction": predicted_class, "description": generated_response}
     except Exception as e:
         print(f"Error: {e}")
+        traceback.print_exc()  # ADDED: Only this line
         return {"error": str(e)}
 
 @app.post("/analyze-webcam")
@@ -83,6 +96,10 @@ async def analyze_webcam_image(data: dict = Body(...)):
         # Decode base64 image
         image_bytes = base64.b64decode(base64_image)
         image = Image.open(io.BytesIO(image_bytes))
+        
+        # ADDED: Only these 2 lines to fix image format issues
+        if image.mode != 'RGB':
+            image = image.convert('RGB')
         
         # Process the image and run the model
         inputs = processor(images=image, return_tensors="pt")
@@ -111,6 +128,7 @@ async def analyze_webcam_image(data: dict = Body(...)):
         }
     except Exception as e:
         print(f"Error analyzing webcam image: {e}")
+        traceback.print_exc()  # ADDED: Only this line
         return JSONResponse(status_code=500, content={"error": str(e)})
 
 @app.post("/upload-image")
@@ -122,6 +140,10 @@ async def upload_image(file: UploadFile = File(...)):
         # Read the uploaded file
         contents = await file.read()
         image = Image.open(io.BytesIO(contents))
+        
+        # ADDED: Only these 2 lines to fix image format issues
+        if image.mode != 'RGB':
+            image = image.convert('RGB')
         
         # Process the image and run the model
         inputs = processor(images=image, return_tensors="pt")
@@ -150,4 +172,5 @@ async def upload_image(file: UploadFile = File(...)):
         }
     except Exception as e:
         print(f"Error analyzing uploaded image: {e}")
+        traceback.print_exc()  # ADDED: Only this line
         return JSONResponse(status_code=500, content={"error": str(e)})
